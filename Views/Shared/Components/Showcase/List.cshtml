@@ -1,0 +1,37 @@
+@model IEnumerable<Product>
+
+<div class="mt-5 pb-3 mb-4 text-center border-bottom border-2">
+    <h6 class="display-6 fw-semibold text-uppercase">Products</h6>
+</div>
+
+<div class="row">
+@foreach (var product in Model)
+{
+    <div class="col-lg-3 col-md-4 col-sm-6 my-3">
+        <div class="card shadow-sm h-100 border-0 rounded-4">
+            <div class="card-body d-flex flex-column justify-content-between">
+                <div>
+                    <h5 class="card-title fw-bold">@product.ProductName</h5>
+                    <p class="card-text text-muted">@product.Price.ToString("C2")</p>
+                </div>
+
+                <div class="mt-3">
+                    <a asp-action="Update" asp-controller="Product" asp-route-id="@product.ProductId"
+                       class="btn btn-outline-primary w-100 fw-semibold rounded-pill">
+                        <i class="fas fa-pen"></i> Edit
+                    </a>
+                </div>
+            </div>
+            <div class="card-footer bg-transparent border-0">
+                <div class="form-check form-switch d-flex align-items-center justify-content-center">
+                    <input type="checkbox"
+                           class="form-check-input"
+                           id="showcaseSwitch_@product.ProductId"
+                           disabled @(product.ShowCase ? "checked" : "")>
+                    <label class="form-check-label ms-2" for="showcaseSwitch_@product.ProductId">Showcase</label>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+</div>

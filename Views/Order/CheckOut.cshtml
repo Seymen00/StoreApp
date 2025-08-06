@@ -1,0 +1,47 @@
+@model Entities.Models.Order
+
+<h2 class="mb-4">Checkout</h2>
+@{
+    ViewData["Title"] = "Checkout";
+}
+<div class="text-danger" asp-validation-summary="All"></div>
+
+<form method="post" asp-action="Checkout">
+    <div class="mb-3">
+        <label asp-for="Name" class="form-label">Name</label>
+        <input asp-for="Name" class="form-control" required />
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Line1" class="form-label">Address Line 1</label>
+        <input asp-for="Line1" class="form-control" required />
+        <span asp-validation-for="Line1" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Line2" class="form-label">Address Line 2</label>
+        <input asp-for="Line2" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Line3" class="form-label">Address Line 3</label>
+        <input asp-for="Line3" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="City" class="form-label"></label>
+        <input asp-for="City" class="form-control" />
+    </div>
+
+    <div class="form-check mb-3">
+        <input asp-for="GiftWrap" class="form-check-input" />
+        <label asp-for="GiftWrap" class="form-check-label">Wrap as a gift</label>
+    </div>
+
+    <button type="submit" class="btn btn-primary w-100">Complete Order</button>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

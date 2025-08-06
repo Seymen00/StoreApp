@@ -1,0 +1,19 @@
+@model IEnumerable<Order>
+
+@if (Model.Any())
+{
+    <div class="container my-4">
+        @foreach (var order in Model)
+        {
+            <div class="mb-4 p-3 bg-light rounded shadow-sm">
+                <partial name="_OrderDetails" model="@order" />
+            </div>
+        }
+    </div>
+}
+else
+{
+    <div class="alert alert-info text-center my-5">
+        <p class="lead mb-0">There isn't any order here.</p>
+    </div>
+}

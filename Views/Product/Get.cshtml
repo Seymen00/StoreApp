@@ -1,0 +1,25 @@
+@using Entities.Models
+@model Product
+
+<div class="card shadow-sm my-4" style="max-width: 400px; margin: auto;">
+    <div class="card-body text-center">
+        <h3 class="card-title mb-3">@Model.ProductName</h3>
+        <img class="img-fluid mb-3" src="@Model?.ImageUrl" alt="@Model?.ProductName">
+        <p class="card-text fs-4 text-success fw-semibold">Price: @Model?.Price.ToString("C")</p>
+
+        <div class="d-flex justify-content-center gap-2 mt-4 flex-wrap">
+            <a class="btn btn-outline-primary px-4" asp-controller="Home" asp-action="Index">
+                <i class="fa fa-home me-2"></i>Home
+            </a>
+            <form itemid="@Model?.ProductId" asp-page="/cart" method="post">
+                <input type="hidden" asp-for="ProductId">
+                <input type="hidden" name="returnUrl" value="@ViewContext.HttpContext.Request.PathAndQuery()">
+                <button type="submit" class="btn btn-outline-primary px-4">
+                    <i class="fa fa-cart-plus me-2"></i>Add Cart
+                </button>
+            </form>
+            <a class="btn btn-outline-primary px-4" asp-controller="Product" asp-action="Index">
+                <i class="fa fa-boxes me-2"></i>Products
+            </a>
+        </div>
+    </div>

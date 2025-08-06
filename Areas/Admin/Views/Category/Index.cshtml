@@ -1,0 +1,28 @@
+@model IEnumerable<Category>
+
+<div class="text-center my-4 border-bottom pb-3">
+    <h2 class="display-6 fw-bold text-warning">
+        <i class="fas fa-tags me-2"></i> Categories
+    </h2>
+    <p class="text-muted">Click a category to view its products.</p>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <ul class="list-group shadow-sm rounded-4 overflow-hidden">
+            @foreach (var category in Model)
+            {
+                <li class="list-group-item list-group-item-action d-flex justify-content-between align-items-center bg-secondary text-light">
+                    <a asp-action="Index" asp-controller="Product" asp-route-categoryId="@category.CategoryId"
+                       class="text-decoration-none text-light fw-semibold">
+                        <i class="fas fa-chevron-right me-2 text-warning"></i>
+                        @category.CategoryName
+                    </a>
+                    <span class="badge bg-warning text-dark rounded-pill">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                    </span>
+                </li>
+            }
+        </ul>
+    </div>
+</div>

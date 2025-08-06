@@ -1,0 +1,32 @@
+@model ProductListViewModel
+
+<div class="row">
+    <aside class="col-md-3 mb-4">
+        <div class="sticky-top" style="top: 80px;">
+            @await Component.InvokeAsync("CategoriesMenu")
+            @await Component.InvokeAsync("ProductFilterMenu")
+            <div products mode="index" number="5" class="mt-4"></div>
+        </div>
+    </aside>
+
+    <section class="col-md-9">
+        <div class="row g-3 my-3">
+            @foreach (var product in Model.Products)
+            {
+                <partial name="_ProductCard" model="@product" />
+            }
+        </div>
+
+        <div class="d-flex justify-content-center my-4">
+            <div 
+                page-model="@Model?.Pagination" 
+                page-action="Index" 
+                page-classes-enabled="true"
+                page-class="btn" 
+                page-class-normal="btn-outline-dark" 
+                page-class-selected="btn-primary" 
+                class="btn-group">
+            </div>
+        </div>
+    </section>
+</div>

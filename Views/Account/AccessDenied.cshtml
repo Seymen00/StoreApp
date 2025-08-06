@@ -1,0 +1,16 @@
+<div class="d-flex flex-column justify-content-center align-items-center vh-100 bg-light">
+    <div class="text-center">
+        <i class="fas fa-ban fa-5x text-danger mb-4"></i>
+        <h1 class="display-4 fw-bold text-danger">Access Denied</h1>
+        <p class="lead mb-4">
+            You do not have permission to access this page. Contact the administrator.</p>
+        <div class="d-grid gap-2 d-sm-flex justify-content-center">
+            <a class="btn btn-secondary btn-lg me-2" asp-controller="Home" asp-action="Index">
+                <i class="fas fa-home me-2"></i> Return to Home Page
+            </a>
+            <a class="btn btn-info btn-lg" asp-controller="Home" asp-action="Contact">
+                <i class="fa fa-phone me-2"></i> Contact
+            </a>
+        </div>
+    </div>
+</div>

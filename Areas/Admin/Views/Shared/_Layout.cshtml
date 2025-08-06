@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] - StoreApp Admin</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" />
+    <link rel="stylesheet" href="~/lib/font-awesome/css/all.min.css" />
+</head>
+
+<body class="d-flex flex-column min-vh-100 bg-dark text-white">
+
+    <!-- Header -->
+    <header class="shadow-sm bg-dark border-bottom border-secondary">
+        <partial name="_NavBar" />
+        @RenderSection("Header", required: false)
+    </header>
+
+    <!-- Main Content -->
+    <div>
+        <partial name="_Notification"></partial>
+    </div>
+    <main role="main" class="flex-fill container py-4">
+        @if (TempData["Message"] != null)
+        {
+            <div class="alert alert-success text-center" role="alert">
+                @TempData["Message"]
+            </div>
+        }
+        @RenderBody()
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-black text-white text-center py-3 mt-auto small">
+        &copy; @DateTime.Now.Year - StoreApp Admin. All rights reserved.
+        @RenderSection("Footer", required: false)
+    </footer>
+
+    <script src="~/lib/jquery/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js"></script>
+    <script src="~/lib/font-awesome/js/all.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+
+</html>

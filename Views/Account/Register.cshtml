@@ -1,0 +1,49 @@
+@model RegisterDto
+@using Entities.Dtos
+<div class="d-flex flex-column align-items-center my-5">
+    <h2 class="mb-4 fw-bold text-primary">
+        <i class="fa-solid fa-user-plus"></i>
+        Register
+    </h2>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-md-5 col-lg-4">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <div class="text-center mb-3 text-danger" asp-validation-summary="All"></div>
+                <form method="post" asp-action="Register" novalidate>
+                    <div class="mb-3">
+                        <label asp-for="UserName" class="form-label fw-semibold"></label>
+                        <input asp-for="UserName" class="form-control form-control-lg"
+                            placeholder="Enter your UserName" />
+                        <span asp-validation-for="UserName" class="text-danger small"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="Email" class="form-label fw-semibold"></label>
+                        <input asp-for="Email" class="form-control form-control-lg" placeholder="Enter your Email" />
+                        <span asp-validation-for="Email" class="text-danger small"></span>
+                    </div>
+                    <div class="mb-4">
+                        <label asp-for="Password" class="form-label fw-semibold"></label>
+                        <input type="password" asp-for="Password" class="form-control form-control-lg"
+                            placeholder="Enter your password" />
+                        <span asp-validation-for="Password" class="text-danger small"></span>
+                    </div>
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-primary btn-lg fw-bold">
+                            <i class="fa-solid fa-user-plus"></i>
+                            Register
+                        </button>
+                    </div>
+                </form>
+                <div class="text-center mt-3">
+                    <p class="mb-2">Already have an account?</p>
+                    <a asp-action="Login" class="btn btn-outline-secondary">
+                        Login your account
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
